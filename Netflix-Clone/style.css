@@ -1,0 +1,413 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #141414;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Navigation */
+
+.navbar {
+    height: 70px;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    background: #111;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #e50914;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: #eee;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e50914;
+}
+
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+}
+
+#searchInput {
+    background: #222;
+    border: 1px solid #777;
+    color: white;
+    padding: 10px;
+    width: 200px;
+    border-radius: 4px;
+    outline: none;
+}
+
+.profile {
+    background: #e50914;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 5px;
+    padding: 0;
+}
+
+.profile-menu {
+    display: none;
+    position: absolute;
+    top: 48px;
+    right: 0;
+    background: #222;
+    padding: 15px;
+    width: 180px;
+    border: 1px solid #444;
+    border-radius: 5px;
+}
+
+.profile-menu p {
+    padding: 9px 4px;
+    cursor: pointer;
+}
+
+.profile-menu p:hover {
+    color: #e50914;
+}
+
+.profile-menu.show {
+    display: block;
+}
+
+/* Hero Banner */
+
+.hero {
+    height: 540px;
+    display: flex;
+    align-items: center;
+    padding: 5%;
+    background:
+        linear-gradient(to right, #141414 3%, transparent 85%),
+        linear-gradient(to top, #141414, transparent 55%),
+        url("./images/banner.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tag {
+    color: #e50914;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: 50px;
+    margin-bottom: 18px;
+}
+
+.hero-description {
+    line-height: 1.7;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.hero-buttons button {
+    padding: 12px 23px;
+    font-size: 15px;
+    margin-right: 8px;
+}
+
+.play-btn {
+    background: white;
+    color: black;
+}
+
+.play-btn:hover {
+    background: #ccc;
+}
+
+.info-btn {
+    background: #555;
+    color: white;
+}
+
+.info-btn:hover {
+    background: #777;
+}
+
+/* Movie Sections */
+
+.movie-section {
+    padding: 20px 4%;
+}
+
+.movie-section h2 {
+    font-size: 22px;
+    margin-bottom: 17px;
+}
+
+.movie-row {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 5px 5px 18px;
+}
+
+.movie-row::-webkit-scrollbar {
+    height: 6px;
+}
+
+.movie-row::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+}
+
+.movie-card {
+    min-width: 190px;
+    width: 190px;
+    flex-shrink: 0;
+    background: #202020;
+    border-radius: 5px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.movie-card:hover {
+    transform: scale(1.07);
+    z-index: 2;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 265px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+.movie-card-info {
+    padding: 10px;
+}
+
+.movie-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.movie-meta {
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.card-buttons button {
+    padding: 7px 9px;
+    background: #333;
+    color: white;
+    font-size: 12px;
+}
+
+.card-buttons button:hover {
+    background: #e50914;
+}
+
+.empty-message {
+    color: #aaa;
+    padding: 15px 0;
+}
+
+/* Modal */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 650px;
+    background: #222;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.modal-info {
+    padding: 25px;
+}
+
+.modal-info h2 {
+    margin-bottom: 12px;
+}
+
+.modal-info p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    color: white;
+    background: #333;
+    font-size: 28px;
+    width: 35px;
+    height: 35px;
+    z-index: 2;
+}
+
+.list-btn {
+    padding: 11px 18px;
+    background: #444;
+    color: white;
+}
+
+/* Player */
+
+.player-content {
+    width: 100%;
+    max-width: 850px;
+    background: black;
+    position: relative;
+}
+
+.player-screen {
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.player-screen h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.player-note {
+    color: #aaa;
+    margin-top: 12px;
+}
+
+/* Footer */
+
+footer {
+    padding: 35px 4%;
+    background: #101010;
+    color: #888;
+    line-height: 2;
+    margin-top: 40px;
+}
+
+footer h2 {
+    color: #e50914;
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+    .navbar {
+        height: auto;
+        padding: 15px 4%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        gap: 18px;
+    }
+
+    .nav-right {
+        margin-left: auto;
+    }
+
+    #searchInput {
+        width: 145px;
+    }
+
+    .hero {
+        height: 420px;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .movie-card {
+        min-width: 145px;
+        width: 145px;
+    }
+
+    .movie-card img {
+        height: 205px;
+    }
+
+    .player-screen {
+        height: 300px;
+    }
+}
