@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix | Watch Movies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">NETFLIX</div>
+
+    <nav>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('movies')">Movies</a>
+        <a href="#" onclick="showPage('tv')">TV Shows</a>
+        <a href="#" onclick="showPage('mylist')">My List</a>
+    </nav>
+
+    <div class="nav-right">
+        <input type="search" id="searchInput" placeholder="Search titles...">
+        <button class="profile" onclick="toggleProfile()">D</button>
+        <div class="profile-menu" id="profileMenu">
+            <p>Darshan's Profile</p>
+            <p>Account</p>
+            <p>Help Center</p>
+            <p>Netflix Clone</p>
+        </div>
+    </div>
+</header>
+
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <p class="tag">N SERIES</p>
+        <h1>Stranger Things</h1>
+        <p class="hero-description">
+            A mysterious adventure begins in a small town.
+            Discover secrets, friendship and supernatural mysteries.
+        </p>
+        <div class="hero-buttons">
+            <button class="play-btn" onclick="playMovie('Stranger Things')">
+                ▶ Play
+            </button>
+            <button class="info-btn" onclick="showHeroDetails()">
+                ℹ More Info
+            </button>
+        </div>
+    </div>
+</section>
+
+<main id="mainContent">
+
+    <section class="movie-section">
+        <h2 id="pageHeading">Explore Movies</h2>
+        <div class="movie-row" id="searchResults"></div>
+    </section>
+
+    <section class="movie-section" id="continueSection">
+        <h2>Continue Watching</h2>
+        <div class="movie-row" id="continueMovies"></div>
+    </section>
+
+    <section class="movie-section" id="trendingSection">
+        <h2>Trending Now</h2>
+        <div class="movie-row" id="trendingMovies"></div>
+    </section>
+
+    <section class="movie-section" id="popularSection">
+        <h2>Popular on Netflix</h2>
+        <div class="movie-row" id="popularMovies"></div>
+    </section>
+
+    <section class="movie-section" id="actionSection">
+        <h2>Action & Adventure</h2>
+        <div class="movie-row" id="actionMovies"></div>
+    </section>
+
+    <section class="movie-section" id="comedySection">
+        <h2>Comedy Movies</h2>
+        <div class="movie-row" id="comedyMovies"></div>
+    </section>
+
+    <section class="movie-section" id="myListSection">
+        <h2>My List</h2>
+        <div class="movie-row" id="myListMovies"></div>
+    </section>
+
+</main>
+
+<!-- Movie details popup -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal()">×</button>
+        <img id="modalImage" src="" alt="Movie poster">
+        <div class="modal-info">
+            <h2 id="modalTitle"></h2>
+            <p id="modalMeta"></p>
+            <p id="modalDescription"></p>
+            <button class="play-btn" id="modalPlay">▶ Play</button>
+            <button class="list-btn" id="modalList">+ My List</button>
+        </div>
+    </div>
+</div>
+
+<!-- Demo player -->
+<div class="modal" id="playerModal">
+    <div class="player-content">
+        <button class="close" onclick="closePlayer()">×</button>
+        <div class="player-screen">
+            <h2 id="playerTitle"></h2>
+            <p>Movie preview demo</p>
+            <p class="player-note">
+                Actual movie streaming is not connected in this project.
+            </p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <h2>NETFLIX</h2>
+    <p>Questions? This is a frontend development demo.</p>
+    <p>Made with HTML, CSS and JavaScript.</p>
+    <p>© 2026 Netflix Clone Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
